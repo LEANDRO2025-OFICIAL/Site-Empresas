@@ -1,7 +1,7 @@
 # LS Licitações · Assessoria a empresas licitantes
 
-Site estático (GitHub Pages). Gerado a partir do repositório `leandrosantoslicitacoes`:
+Site estático (GitHub Pages). Para trocar valor arrematado, contratos ou lista de empresas, edite `_fonte/config.py` e rode:
 
 ```
-BASE_EMP=https://leandro2025-oficial.github.io/Site-Empresas-/ EMPRESAS_OUT=../Site-Empresas- python3 _fonte/build.py .
+python3 _fonte/build.py
 ```
