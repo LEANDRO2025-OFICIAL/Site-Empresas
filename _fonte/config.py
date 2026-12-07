@@ -5,16 +5,4 @@ ANOS = "9+"
 EMAIL = "lslicitacoes22@gmail.com"
 WHATS = "5567993264269"
 TEL = "(67) 99326-4269"
-CLIENTES = [
-    "Sertão Comercial de Equipamentos",
-    "Grupo Imagetech",
-    "Marco Distribuidora",
-    "2M Gestão Documental",
-    "Perfect",
-    "Unimax Trading",
-    "Mercado Bom Preço (AC)",
-    "Ports Advogados",
-    "Ports AGI",
-    "Província da Carne",
-    "Mercado Terra Rica (MS)",
-]
+EMPRESAS_ATENDIDAS = "14"  # quantidade, sem nomes (pedido do Leo)
