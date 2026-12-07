@@ -16,4 +16,5 @@ CLIENTES = [
     "Ports Advogados",
     "Ports AGI",
     "Província da Carne",
+    "Mercado Terra Rica (MS)",
 ]
