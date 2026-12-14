@@ -147,13 +147,13 @@
       var ext = d.createElement('span');
       ext.className = 'linha-h1';
       var int = d.createElement('span');
-      var html = '';
       idx.forEach(function (i, k) {
         var w = palavras[i];
         var sep = k === 0 ? '' : (w.cola ? '' : ' ');
-        html += sep + (w.em ? '<em>' + w.t + '</em>' : w.t);
+        if (sep) int.appendChild(d.createTextNode(sep));
+        if (w.em) { var em = d.createElement('em'); em.textContent = w.t; int.appendChild(em); }
+        else int.appendChild(d.createTextNode(w.t));
       });
-      int.innerHTML = html;
       ext.appendChild(int);
       h1.appendChild(ext);
       if (li < linhas.length - 1) h1.appendChild(d.createTextNode(' '));
