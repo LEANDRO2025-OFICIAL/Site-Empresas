@@ -153,3 +153,4 @@ html.mov .hero-svg .fio{stroke-dasharray:1;stroke-dashoffset:1}
 .hero-svg .pulso{fill:var(--cream);fill-opacity:.8}
 @media (max-width:700px){.hero-svg{opacity:.28}}
 .btn-gold:active,.btn-line:active{transform:translateY(1px)}
+.hero-note a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
