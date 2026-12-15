@@ -17,12 +17,25 @@ document.addEventListener('DOMContentLoaded', function () {
     applyTheme(next);
     try { localStorage.setItem('ls-theme', next); } catch (e) {}
   });
-  var nav = document.getElementById('nav');
-  function onScroll() { nav.classList.toggle('solid', window.scrollY > 40); }
-  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
   var menuBtn = document.getElementById('menuBtn'), mobileMenu = document.getElementById('mobileMenu');
-  menuBtn.addEventListener('click', function () { var open = mobileMenu.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', String(open)); });
-  mobileMenu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { mobileMenu.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }); });
+  function setMenu(open) {
+    mobileMenu.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+  }
+  menuBtn.addEventListener('click', function () { setMenu(!mobileMenu.classList.contains('open')); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
+      setMenu(false);
+      menuBtn.focus();
+    }
+  });
+  document.addEventListener('click', function (e) {
+    if (!menuBtn.contains(e.target)) setMenu(false);
+  });
+  document.addEventListener('focusin', function (e) {
+    if (e.target !== menuBtn && !mobileMenu.contains(e.target)) setMenu(false);
+  });
+  window.matchMedia('(min-width: 1251px)').addEventListener('change', function () { setMenu(false); });
   var form = document.getElementById('leadForm');
   var rules = {
     fNome: { err: 'eNome', test: function (v) { return v.trim().length >= 3 ? '' : 'Informe seu nome completo.'; } },
