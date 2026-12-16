@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LS Licitações: assessoria para empresas licitantes</title>
 <meta name="description" content="Assessoria para empresas que querem vencer licitações: prospecção, habilitação, proposta, lances e recursos, conforme a Lei nº 14.133/2021.">
@@ -10,331 +10,251 @@
 <meta property="og:title" content="LS Licitações: assessoria para empresas licitantes">
 <meta property="og:description" content="Assessoria para empresas que querem vencer, não apenas participar.">
 <meta property="og:image" content="https://leandro2025-oficial.github.io/Site-Empresas/assets/og.jpg">
-<meta name="theme-color" content="#0a1a2d">
+<meta name="theme-color" content="#10203a">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fontes/serifa-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fontes/plex-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/tema.js"></script>
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/site.js" defer></script>
 <script src="assets/movimento.js" defer></script>
 </head>
 <body data-email="lslicitacoes22@gmail.com">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-<header class="nav" id="nav">
-<div class="wrap nav-inner">
-<a href="#inicio" class="brand"><strong><b>LS</b> Licitações</strong><span>Inteligência competitiva para vencer licitações</span></a>
-<nav class="nav-links" aria-label="Navegação principal">
+<header class="topo" id="topo">
+<div class="int topo-linha">
+<a class="marca" href="#inicio" aria-label="LS Licitações, início">LS <span>Licitações</span></a>
+<div class="controles"><button class="tema-botao" type="button" data-rotulo-escuro="Modo escuro" data-rotulo-claro="Modo claro" aria-label="Alternar modo claro e escuro">Modo escuro</button></div>
+<button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+<nav id="menu" class="menu" aria-label="Seções">
 <a href="#onde-perde">Onde se perde</a>
 <a href="#servicos">Serviços</a>
 <a href="#diferenciais">Diferenciais</a>
 <a href="#como-trabalhamos">Como trabalhamos</a>
 <a href="#contato">Contato</a>
+<a class="menu-cta" href="#contato">Falar com especialista</a>
 </nav>
-<div class="nav-right">
-<button type="button" class="theme-btn" id="themeBtn" aria-pressed="false" aria-label="Ativar modo claro"><svg id="themeIcon" viewBox="0 0 24 24" aria-hidden="true"></svg></button>
-<a href="#contato" class="btn-gold nav-cta">Falar com especialista</a>
-<button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Abrir menu">Menu</button>
-</div>
-</div>
-<div class="mobile-menu" id="mobileMenu">
-<a href="#onde-perde">Onde se perde</a>
-<a href="#servicos">Serviços</a>
-<a href="#diferenciais">Diferenciais</a>
-<a href="#como-trabalhamos">Como trabalhamos</a>
-<a href="#contato">Contato</a>
-<a href="#contato" class="btn-gold mm-cta">Falar com especialista</a>
 </div>
 </header>
 
-<!-- Desenho compartilhado pela abertura e pela sequência de montagem. -->
-<svg class="matrizes" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
-<defs>
-  <linearGradient id="ouro" x2="1" y2=".25">
-    <stop stop-color="#8f5c21"/><stop offset=".2" stop-color="#f3d38c"/>
-    <stop offset=".44" stop-color="#bd873c"/><stop offset=".72" stop-color="#ffe6a5"/>
-    <stop offset="1" stop-color="#bc8234"/>
-  </linearGradient>
-  <linearGradient id="papel" x1=".1" x2=".9" y2="1">
-    <stop stop-color="#fffef6"/><stop offset=".54" stop-color="#f4efdf"/><stop offset="1" stop-color="#c5bca6"/>
-  </linearGradient>
-  <linearGradient id="linho" x2=".85" y2="1">
-    <stop stop-color="#416283"/><stop offset=".4" stop-color="#203e5c"/><stop offset="1" stop-color="#09182b"/>
-  </linearGradient>
-  <linearGradient id="bolso" x1=".9" x2=".35" y2="1">
-    <stop stop-color="#496987"/><stop offset=".44" stop-color="#254566"/><stop offset="1" stop-color="#11253d"/>
-  </linearGradient>
-  <pattern id="trama" width="4" height="4" patternUnits="userSpaceOnUse">
-    <path d="M0 0H4M0 2H4" stroke="#fff" stroke-opacity=".06"/>
-    <path d="M0 0V4M2 0V4" stroke="#030d19" stroke-opacity=".1"/>
-  </pattern>
-  <pattern id="risco" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
-    <path d="M0 0V5" stroke="#563714" stroke-width="2" stroke-opacity=".34"/>
-  </pattern>
-  <path id="aba" d="M75 307L304 135Q320 123 336 135L565 307Z"/>
-  <g id="fundo">
-    <rect x="75" y="306" width="490" height="285" fill="#0a1729"/>
-    <use href="#aba" fill="url(#ouro)"/><use href="#aba" fill="url(#risco)"/>
-  </g>
-  <clipPath id="interior"><path d="M0 0H640V306H560V588H80V306H0Z"/></clipPath>
-  <path id="clipe" d="M154 117V60a13 13 0 0 1 26 0v72a9 9 0 0 1-18 0V68"/>
-  <path id="folha" d="M112 66H478L528 116V558H112Z"/>
-  <path id="celula" d="M150 0H490M184 0V36M349 0V36M399 0V36"/>
-  <g id="planilha">
-    <path d="M106 96L506 92L540 558H129Z" fill="#a99f8c" stroke="#f5eacd" stroke-width="2"/>
-    <path d="M90 84L505 99L490 557H86Z" fill="#e0dacb" stroke="#fffbee" stroke-width="2"/>
-    <use href="#folha" transform="translate(-3 3)" fill="#071527" opacity=".22"/>
-    <use href="#folha" fill="url(#papel)" stroke="#fff8e5"/>
-    <path d="M477 66L474 123L528 116Z" fill="#7a6a50" opacity=".26"/>
-    <path d="M478 66V116H528Z" fill="#e1d9c6" stroke="#fffdf3"/>
-    <g fill="none" stroke-linecap="round">
-      <use href="#clipe" transform="translate(1 3)" stroke="#000" opacity=".17" stroke-width="5"/>
-      <use href="#clipe" stroke="url(#ouro)" stroke-width="5"/>
-    </g>
-    <path fill="#172f48" d="M150 166h155v10H150zM150 185h99v4h-99z"/>
-    <path fill="#9c875d" d="M409 168h81v4h-81zM437 180h53v4h-53z"/>
-    <path fill="#203953" d="M150 211h340v22H150z"/>
-    <path d="M162 222h10m21 0h48m118 0h30m28 0h61" stroke="#f5d490" stroke-width="4"/>
-    <g stroke="#989fa2" fill="none">
-      <rect x="150" y="233" width="340" height="144"/>
-      <use href="#celula" y="233"/><use href="#celula" y="269"/><use href="#celula" y="305"/><use href="#celula" y="341"/>
-    </g>
-  </g>
-  <g id="item" fill="none">
-    <path d="M160 0l5 5 10-12" stroke="#98661e" stroke-width="3.5"/>
-    <path d="M195 0h81m88 0h20m44 0h50" stroke="#425470" stroke-width="5"/>
-  </g>
-  <g id="preco" transform="translate(0 73) scale(.8)">
-    <path d="M313 390H490V428H313Z" fill="#e3ca90"/>
-    <path d="M328 418v-18h6a5 5 0 0 1 0 10h-6m6 0 6 8m16-16c-10-5-15 6-5 7s6 11-6 7m6-20v26" fill="none" stroke="#162e49" stroke-width="2.6"/>
-    <path d="M375 409h74" stroke="#162e49" stroke-width="7"/>
-    <path d="M460 409l6 6 13-15" fill="none" stroke="#162e49" stroke-width="3"/>
-  </g>
-  <path id="onda" d="M56 471C230 683 349 330 594 569" fill="none" stroke="url(#ouro)" stroke-width=".9"/>
-  <g id="ondas"><use href="#onda"/><use href="#onda" y="4"/><use href="#onda" y="8"/><use href="#onda" y="12"/></g>
-  <g id="gravura">
-    <use href="#ondas"/><use href="#ondas" transform="rotate(2 320 500) translate(0 16)"/>
-    <use href="#ondas" transform="rotate(4 320 500) translate(0 32)"/>
-    <use href="#ondas" transform="rotate(6 320 500) translate(0 48)"/>
-    <use href="#ondas" transform="rotate(8 320 500) translate(0 64)"/>
-    <use href="#ondas" transform="rotate(10 320 500) translate(0 80)"/>
-  </g>
-  <path id="frente" d="M75 307L320 472L565 307V587Q565 592 559 592H81Q75 592 75 587Z"/>
-  <clipPath id="recorte"><use href="#frente"/></clipPath>
-  <g id="envelope">
-    <use href="#frente" fill="url(#linho)"/>
-    <path d="M320 472L565 307V587H320Z" fill="url(#bolso)"/>
-    <path d="M75 307L320 472L565 307" stroke="url(#ouro)" stroke-width="4" fill="none"/>
-    <path d="M75 588L270 438L320 472L370 438L565 588Z" fill="#051426" opacity=".35"/>
-    <path d="M76 590L272 442L320 474L368 442L564 590Z" fill="url(#bolso)"/>
-    <use href="#frente" fill="url(#trama)"/>
-    <g clip-path="url(#recorte)">
-      <use href="#gravura" opacity=".85"/>
-      <use href="#gravura" transform="translate(640 -9) scale(-1 1)" opacity=".55"/>
-    </g>
-    <path d="M83 325L320 485L557 325V584H83Z" fill="none" stroke="url(#ouro)"/>
-    <use href="#frente" fill="none" stroke="#8194a4" stroke-width=".8"/>
-  </g>
-  <g id="tampa">
-    <use href="#aba" fill="#030d1e" transform="translate(0 -9)" opacity=".45"/>
-    <use href="#aba" fill="url(#linho)"/><use href="#aba" fill="url(#trama)"/>
-    <path d="M75 307L304 135Q320 123 336 135L565 307" stroke="url(#ouro)" stroke-width="4" fill="none"/>
-    <path d="M91 307L309 143Q320 135 331 143L549 307" stroke="url(#ouro)" fill="none"/>
-  </g>
-  <g id="lacre">
-    <path d="M290 423H350V533L320 522L290 533Z" fill="#061223" opacity=".45"/>
-    <path d="M290 420H350V528L320 517L290 528Z" fill="url(#ouro)"/>
-    <path d="M296 426H344V519L320 510L296 519Z" fill="url(#risco)" stroke="#956526"/>
-  </g>
-</defs>
-</svg>
-
-<main>
-<section class="hero" id="inicio">
-<div class="wrap cover">
-<div class="intro">
-<span class="kicker">Assessoria a licitantes <i class="separator" aria-hidden="true"></i> Lei nº 14.133/2021</span>
-<h1>Assessoria para<br> empresas que<br> querem <em>vencer,</em><br> não apenas participar.</h1>
-<p class="hero-sub">A LS Licitações é um serviço feito por especialista, não um software: acompanhamos a sua empresa em cada fase da licitação, da leitura do edital à assinatura do contrato, com proposta, habilitação, lances e recursos.</p>
-<div class="hero-actions">
-<a href="#contato" class="btn-gold">Quero assessoria para minha empresa</a>
-<a href="#como-trabalhamos" class="btn-line">Ver como trabalhamos</a>
+<main id="conteudo">
+<section class="abertura" id="inicio">
+<div class="int abertura-grade">
+<div class="abertura-texto">
+<div class="rotulos"><span class="selo">Assessoria a licitantes</span><span class="selo selo-linha">Lei nº 14.133/2021</span></div>
+<h1>Assessoria para empresas que querem <em>vencer,</em> não apenas participar.</h1>
+<p class="lead">A LS Licitações é um serviço feito por especialista, não um software: acompanhamos a sua empresa em cada fase da licitação, da leitura do edital à assinatura do contrato, com proposta, habilitação, lances e recursos.</p>
+<div class="acoes">
+<a href="#contato" class="botao botao-cheio">Quero assessoria para minha empresa</a>
+<a href="#como-trabalhamos" class="botao botao-linha">Ver como trabalhamos</a>
 </div>
 </div>
-<div class="ilustracao" aria-hidden="true">
-<svg class="proposta" viewBox="0 0 640 650" aria-hidden="true" focusable="false">
-  <g class="conjunto">
-    <use class="verso" href="#fundo"/>
-    <g clip-path="url(#interior)">
-      <g class="documento">
-        <use href="#planilha"/>
-        <g class="linhas">
-          <g><use href="#item" y="251"/><path d="M276 251h48" stroke="#425470" stroke-width="5"/></g>
-          <g><use href="#item" y="287"/></g>
-          <g><use href="#item" y="323"/><path d="M276 323h31" stroke="#425470" stroke-width="5"/></g>
-          <g><use href="#item" y="359"/><path d="M276 359h15" stroke="#425470" stroke-width="5"/></g>
-        </g>
-        <use class="total" href="#preco"/>
-      </g>
-    </g>
-    <use href="#envelope"/>
-  </g>
+<div class="arte" aria-hidden="true">
+<svg class="proposta" viewBox="0 -60 560 660" aria-hidden="true" focusable="false">
+<ellipse class="sombra-chao" cx="280" cy="584" rx="230" ry="12"/>
+<path class="aba-aberta" d="M60 380L280 250L500 380Z"/>
+<rect class="env-fundo" x="60" y="380" width="440" height="190" rx="16"/>
+<defs><clipPath id="recorte-doc"><rect x="0" y="-60" width="560" height="630"/></clipPath></defs>
+<g clip-path="url(#recorte-doc)"><g class="doc" transform="translate(0 -56)">
+<rect class="folha" x="110" y="30" width="340" height="400" rx="12"/>
+<rect class="fio-forte" x="134" y="58" width="150" height="11" rx="5.5"/><rect class="fio-fraco" x="134" y="80" width="96" height="7" rx="3.5"/>
+<rect class="tag-prazo" x="352" y="56" width="76" height="20" rx="10"/>
+<path class="regua" d="M134 112H428"/>
+<g class="lin">
+<circle class="circulo-ok" cx="140" cy="151" r="12"/><path class="marca-ok ck" pathLength="1" d="M134 151l5 5 9-11"/>
+<rect class="fio-forte" x="166" y="142" width="150" height="8" rx="4"/><rect class="fio-fraco" x="166" y="158" width="96" height="6" rx="3"/>
+<rect class="fio-medio" x="372" y="145" width="56" height="10" rx="5"/>
+</g>
+<g class="lin">
+<circle class="circulo-ok" cx="140" cy="209" r="12"/><path class="marca-ok ck" pathLength="1" d="M134 209l5 5 9-11"/>
+<rect class="fio-forte" x="166" y="200" width="120" height="8" rx="4"/><rect class="fio-fraco" x="166" y="216" width="110" height="6" rx="3"/>
+<rect class="fio-medio" x="372" y="203" width="56" height="10" rx="5"/>
+</g>
+<g class="lin">
+<circle class="circulo-ok" cx="140" cy="267" r="12"/><path class="marca-ok ck" pathLength="1" d="M134 267l5 5 9-11"/>
+<rect class="fio-forte" x="166" y="258" width="168" height="8" rx="4"/><rect class="fio-fraco" x="166" y="274" width="80" height="6" rx="3"/>
+<rect class="fio-medio" x="372" y="261" width="56" height="10" rx="5"/>
+</g>
+<g class="lin">
+<circle class="circulo-ok" cx="140" cy="325" r="12"/><path class="marca-ok ck" pathLength="1" d="M134 325l5 5 9-11"/>
+<rect class="fio-forte" x="166" y="316" width="132" height="8" rx="4"/><rect class="fio-fraco" x="166" y="332" width="104" height="6" rx="3"/>
+<rect class="fio-medio" x="372" y="319" width="56" height="10" rx="5"/>
+</g>
+<path class="regua" d="M134 346H428"/>
+<rect class="total-caixa" x="134" y="358" width="294" height="44" rx="9"/><rect class="fio-medio" x="152" y="376" width="74" height="8" rx="4"/><rect class="total-barra tot" x="244" y="372" width="96" height="14" rx="7"/>
+<g class="selo-doc"><circle class="carimbo" cx="396" cy="372" r="32"/><circle class="carimbo-aro" cx="396" cy="372" r="24"/><path class="marca-ok ck2" pathLength="1" d="M384 372l8 9 16-19"/></g>
+</g></g>
+<path class="bolso" d="M60 380L280 490L500 380V554a16 16 0 0 1-16 16H76a16 16 0 0 1-16-16Z"/>
+<path class="vinco" d="M60 380L280 490L500 380"/>
+<path class="aba-fechada" d="M60 380L280 490L500 380Z"/>
+<path class="vinco" d="M60 380L280 490L500 380"/>
 </svg>
 </div>
 </div>
-<div class="wrap resultados">
-<div class="stats">
-<div class="stat"><div class="stat-val">9+</div><div class="stat-label">Anos de atuação</div></div>
-<div class="stat"><div class="stat-val">R$ 72,6 mi+</div><div class="stat-label">Arrematados para empresas</div></div>
-<div class="stat"><div class="stat-val">54</div><div class="stat-label">Contratos assinados</div></div>
-<div class="stat"><div class="stat-val">360°</div><div class="stat-label">Visão do processo</div></div>
+<div class="int numeros">
+<div class="numeros-grade">
+<div class="numero"><strong data-conta>9+</strong><span>Anos de atuação</span></div>
+<div class="numero"><strong data-conta>R$ 72,6 mi+</strong><span>Arrematados para empresas</span></div>
+<div class="numero"><strong data-conta>54</strong><span>Contratos assinados</span></div>
+<div class="numero"><strong data-conta>360°</strong><span>Visão do processo</span></div>
 </div>
 <div class="notas">
-<p class="hero-note">Quem já foi pregoeiro sabe onde o concorrente perde pontos. Se a sua empresa prefere fazer sozinha, a plataforma da casa é o <a href="https://leandro2025-oficial.github.io/ls-busca/">LS Licitante</a>.</p>
-<p class="hero-note-2">Mais de R$ 72,6 milhões arrematados para 14 empresas assessoradas.</p>
-<p class="stat-note">Os valores referem-se a contratos arrematados por empresas assessoradas no lado privado, conforme levantamento do fundador, e são independentes da sua atuação pública.</p>
+<p class="nota-forte">Quem já foi pregoeiro sabe onde o concorrente perde pontos. Se a sua empresa prefere fazer sozinha, a plataforma da casa é o <a href="https://leandro2025-oficial.github.io/ls-busca/">LS Licitante</a>.</p>
+<p>Mais de R$ 72,6 milhões arrematados para 14 empresas assessoradas.</p>
+<p class="nota-fonte">Os valores referem-se a contratos arrematados por empresas assessoradas no lado privado, conforme levantamento do fundador, e são independentes da sua atuação pública.</p>
 </div>
 </div>
 </section>
 
-<section class="block" id="onde-perde">
-<div class="wrap">
-<div class="sec-head">
-<div class="sec-num">01 / Onde as empresas perdem licitações</div>
-<h2 class="sec-title">Seis pontos de perda <em>evitáveis.</em></h2>
-<p class="sec-sub">Na maioria das derrotas, o problema não foi o preço: foi um detalhe de habilitação, leitura ou prazo.</p>
+<section class="secao faixa" id="onde-perde">
+<div class="int">
+<div class="cab">
+<span class="sobretitulo"><b>01</b> Onde as empresas perdem licitações</span>
+<h2>Seis pontos de perda <em>evitáveis.</em></h2>
+<p class="intro-secao">Na maioria das derrotas, o problema não foi o preço: foi um detalhe de habilitação, leitura ou prazo.</p>
 </div>
-<div class="grid-3">
-<article><span class="num-badge">I</span><h3>Habilitação mal montada</h3><p>Documento vencido, certidão faltando ou índice contábil fora do exigido elimina antes do lance.</p></article>
-<article><span class="num-badge">II</span><h3>Leitura rasa do edital</h3><p>Cláusulas restritivas e critérios mal interpretados passam despercebidos.</p></article>
-<article><span class="num-badge">III</span><h3>Proposta desclassificável</h3><p>Erros de composição de custos, inexequibilidade aparente e planilhas inconsistentes.</p></article>
-<article><span class="num-badge">IV</span><h3>Edital direcionado ignorado</h3><p>Sem impugnação no prazo, a empresa disputa um jogo montado para o concorrente.</p></article>
-<article><span class="num-badge">V</span><h3>Ausência de estratégia de lances</h3><p>Entrar sem teto, piso e leitura da concorrência é disputar no escuro.</p></article>
-<article><span class="num-badge">VI</span><h3>Prazo perdido</h3><p>Recurso, impugnação e assinatura têm janelas fatais: perder o prazo é perder o certame.</p></article>
+<div class="perdas">
+<article class="perda"><span class="selo">I</span><h3>Habilitação mal montada</h3><p>Documento vencido, certidão faltando ou índice contábil fora do exigido elimina antes do lance.</p></article>
+<article class="perda"><span class="selo">II</span><h3>Leitura rasa do edital</h3><p>Cláusulas restritivas e critérios mal interpretados passam despercebidos.</p></article>
+<article class="perda"><span class="selo">III</span><h3>Proposta desclassificável</h3><p>Erros de composição de custos, inexequibilidade aparente e planilhas inconsistentes.</p></article>
+<article class="perda"><span class="selo">IV</span><h3>Edital direcionado ignorado</h3><p>Sem impugnação no prazo, a empresa disputa um jogo montado para o concorrente.</p></article>
+<article class="perda"><span class="selo">V</span><h3>Ausência de estratégia de lances</h3><p>Entrar sem teto, piso e leitura da concorrência é disputar no escuro.</p></article>
+<article class="perda"><span class="selo">VI</span><h3>Prazo perdido</h3><p>Recurso, impugnação e assinatura têm janelas fatais: perder o prazo é perder o certame.</p></article>
 </div>
 </div>
 </section>
 
-<section class="block" id="servicos">
-<div class="wrap">
-<div class="sec-head">
-<div class="sec-num">02 / Duas linhas de serviço</div>
-<h2 class="sec-title">Como a LS atende a <em>sua empresa.</em></h2>
-<p class="sec-sub">Escolha entre acompanhar cada certame ou estruturar a capacidade de licitar dentro da sua própria empresa.</p>
+<section class="secao" id="servicos">
+<div class="int">
+<div class="cab">
+<span class="sobretitulo"><b>02</b> Duas linhas de serviço</span>
+<h2>Como a LS atende a <em>sua empresa.</em></h2>
+<p class="intro-secao">Escolha entre acompanhar cada certame ou estruturar a capacidade de licitar dentro da sua própria empresa.</p>
 </div>
-<div class="grid-2">
-<article class="line-card">
+<div class="paineis">
+<article class="painel painel-verde">
 <h3>Assessoria ao Licitante</h3>
-<p class="lead">Acompanhamento direto de cada certame.</p>
-<ol class="line-list"><li>Prospecção e triagem de oportunidades</li><li>Análise técnica de edital</li><li>Montagem de habilitação e proposta</li><li>Impugnações e esclarecimentos</li><li>Condução estratégica de lances</li><li>Recursos e contrarrazões</li><li>Diligências e assinatura de contrato</li><li>Pedidos de aditivo contratual</li><li>Pedidos de reajuste</li><li>Reequilíbrio econômico-financeiro</li></ol>
-<a href="#contato" class="btn-gold" data-service="Assessoria ao Licitante">Quero assessoria em um certame</a>
+<p class="chamada">Acompanhamento direto de cada certame.</p>
+<ol class="itens"><li>Prospecção e triagem de oportunidades</li><li>Análise técnica de edital</li><li>Montagem de habilitação e proposta</li><li>Impugnações e esclarecimentos</li><li>Condução estratégica de lances</li><li>Recursos e contrarrazões</li><li>Diligências e assinatura de contrato</li><li>Pedidos de aditivo contratual</li><li>Pedidos de reajuste</li><li>Reequilíbrio econômico-financeiro</li></ol>
+<a href="#contato" class="botao botao-claro" data-service="Assessoria ao Licitante">Quero assessoria em um certame</a>
 </article>
-<article class="line-card">
+<article class="painel painel-noite">
 <h3>Consultoria e Estruturação de Setor</h3>
-<p class="lead">Para empresas que querem internalizar a capacidade.</p>
-<ol class="line-list"><li>Diagnóstico do setor de licitações</li><li>Estruturação de rotinas e documentos</li><li>Terceirização do setor de licitações</li><li>Capacitação de equipes</li><li>Inteligência competitiva</li><li>Acompanhamento técnico contínuo por assinatura</li></ol>
-<a href="#contato" class="btn-gold" data-service="Consultoria e Estruturação de Setor">Quero estruturar meu setor</a>
+<p class="chamada">Para empresas que querem internalizar a capacidade.</p>
+<ol class="itens"><li>Diagnóstico do setor de licitações</li><li>Estruturação de rotinas e documentos</li><li>Terceirização do setor de licitações</li><li>Capacitação de equipes</li><li>Inteligência competitiva</li><li>Acompanhamento técnico contínuo por assinatura</li></ol>
+<a href="#contato" class="botao botao-claro" data-service="Consultoria e Estruturação de Setor">Quero estruturar meu setor</a>
 </article>
 </div>
 </div>
 </section>
 
-<section class="block" id="diferenciais">
-<div class="wrap">
-<div class="sec-head">
-<div class="sec-num">03 / Diferenciais da LS</div>
-<h2 class="sec-title">Por que a LS vence onde outros <em>só participam.</em></h2>
-<p class="sec-sub">Critérios que pesam na decisão de quem contrata uma assessoria para disputar de verdade.</p>
+<section class="secao faixa" id="diferenciais">
+<div class="int dif-grade">
+<div class="cab">
+<span class="sobretitulo"><b>03</b> Diferenciais da LS</span>
+<h2>Por que a LS vence onde outros <em>só participam.</em></h2>
+<p class="intro-secao">Critérios que pesam na decisão de quem contrata uma assessoria para disputar de verdade.</p>
 </div>
-<div class="grid-3">
-<article><h3>Visão de quem já julgou</h3><p>Conhecimento de como a comissão analisa cada critério.</p></article>
-<article><h3>Domínio da fase recursal</h3><p>Recursos e contrarrazões conduzidos com prazo e fundamento.</p></article>
-<article><h3>Atendimento direto e sigiloso</h3><p>Relação direta com o responsável técnico.</p></article>
-<article><h3>Integridade documentada</h3><p>Segregação entre atuação pública e privada, registrada.</p></article>
-<article><h3>Foco em taxa de vitória</h3><p>Certames vencidos e contratos assinados, não volume de participação.</p></article>
-<article><h3>Domínio da Lei 14.133/2021</h3><p>Aplicação prática da nova lei em cada etapa.</p></article>
-</div>
-</div>
-</section>
-
-<section class="block" id="atuacao">
-<div class="wrap">
-<div class="sec-head">
-<div class="sec-num">04 / Faixas de atuação comprovadas</div>
-<h2 class="sec-title">Onde atuamos <em>pelo licitante.</em></h2>
-<p class="sec-sub">Do pregão de menor valor à disputa nacional, sempre sob a ótica de quem precisa vencer.</p>
-</div>
-<div class="pills">
-<span class="pill">Pregões eletrônicos de pequeno, médio e grande valor</span>
-<span class="pill">SRP e adesões a atas</span>
-<span class="pill">Serviços técnicos especializados e aquisição de materiais</span>
-<span class="pill">Certames municipais, estaduais e nacionais</span>
-<span class="pill">Da impugnação preliminar à assinatura do contrato</span>
+<div class="dif-lista">
+<article class="dif"><h3>Visão de quem já julgou</h3><p>Conhecimento de como a comissão analisa cada critério.</p></article>
+<article class="dif"><h3>Domínio da fase recursal</h3><p>Recursos e contrarrazões conduzidos com prazo e fundamento.</p></article>
+<article class="dif"><h3>Atendimento direto e sigiloso</h3><p>Relação direta com o responsável técnico.</p></article>
+<article class="dif"><h3>Integridade documentada</h3><p>Segregação entre atuação pública e privada, registrada.</p></article>
+<article class="dif"><h3>Foco em taxa de vitória</h3><p>Certames vencidos e contratos assinados, não volume de participação.</p></article>
+<article class="dif"><h3>Domínio da Lei 14.133/2021</h3><p>Aplicação prática da nova lei em cada etapa.</p></article>
 </div>
 </div>
 </section>
 
-<section class="block" id="como-trabalhamos">
-<div class="wrap">
-<div class="sec-head">
-<div class="sec-num">05 / Como trabalhamos</div>
-<h2 class="sec-title">Quatro passos, da conversa <em>à continuidade.</em></h2>
-<p class="sec-sub">Um processo claro, com escopo definido antes de qualquer compromisso.</p>
+<section class="secao" id="atuacao">
+<div class="int">
+<div class="cab">
+<span class="sobretitulo"><b>04</b> Faixas de atuação comprovadas</span>
+<h2>Onde atuamos <em>pelo licitante.</em></h2>
+<p class="intro-secao">Do pregão de menor valor à disputa nacional, sempre sob a ótica de quem precisa vencer.</p>
+</div>
+<div class="faixas-atuacao">
+<div class="faixa-item">Pregões eletrônicos de pequeno, médio e grande valor</div>
+<div class="faixa-item">SRP e adesões a atas</div>
+<div class="faixa-item">Serviços técnicos especializados e aquisição de materiais</div>
+<div class="faixa-item">Certames municipais, estaduais e nacionais</div>
+<div class="faixa-item">Da impugnação preliminar à assinatura do contrato</div>
+</div>
+</div>
+</section>
+
+<section class="secao faixa" id="como-trabalhamos">
+<div class="int">
+<div class="cab">
+<span class="sobretitulo"><b>05</b> Como trabalhamos</span>
+<h2>Quatro passos, da conversa <em>à continuidade.</em></h2>
+<p class="intro-secao">Um processo claro, com escopo definido antes de qualquer compromisso.</p>
 </div>
 <div class="montagem">
 <div class="palco" aria-hidden="true">
-<svg class="proposta" viewBox="0 0 640 650" aria-hidden="true" focusable="false">
-  <g class="conjunto">
-    <use class="verso" href="#fundo"/>
-    <g clip-path="url(#interior)">
-      <g class="documento">
-        <use href="#planilha"/>
-        <g class="linhas">
-          <g><use href="#item" y="251"/><path d="M276 251h48" stroke="#425470" stroke-width="5"/></g>
-          <g><use href="#item" y="287"/></g>
-          <g><use href="#item" y="323"/><path d="M276 323h31" stroke="#425470" stroke-width="5"/></g>
-          <g><use href="#item" y="359"/><path d="M276 359h15" stroke="#425470" stroke-width="5"/></g>
-        </g>
-        <use class="total" href="#preco"/>
-      </g>
-    </g>
-    <use href="#envelope"/>
-  </g>
+<svg class="proposta-2" viewBox="0 0 360 440" aria-hidden="true" focusable="false">
+<rect class="folha" x="20" y="16" width="320" height="408" rx="14"/>
+<rect class="fio-forte" x="44" y="46" width="140" height="12" rx="6"/><rect class="fio-fraco" x="44" y="68" width="92" height="7" rx="3.5"/>
+<rect class="tag-prazo" x="250" y="44" width="70" height="20" rx="10"/>
+<path class="regua" d="M44 98H316"/>
+<g class="lin">
+<circle class="circulo-ok" cx="64" cy="131" r="13"/><path class="marca-ok ck" pathLength="1" d="M57 131l5 5 10-12"/>
+<rect class="fio-forte" x="94" y="122" width="150" height="9" rx="4.5"/><rect class="fio-fraco" x="94" y="140" width="100" height="6" rx="3"/>
+</g>
+<g class="lin">
+<circle class="circulo-ok" cx="64" cy="193" r="13"/><path class="marca-ok ck" pathLength="1" d="M57 193l5 5 10-12"/>
+<rect class="fio-forte" x="94" y="184" width="128" height="9" rx="4.5"/><rect class="fio-fraco" x="94" y="202" width="116" height="6" rx="3"/>
+</g>
+<g class="lin">
+<circle class="circulo-ok" cx="64" cy="255" r="13"/><path class="marca-ok ck" pathLength="1" d="M57 255l5 5 10-12"/>
+<rect class="fio-forte" x="94" y="246" width="166" height="9" rx="4.5"/><rect class="fio-fraco" x="94" y="264" width="84" height="6" rx="3"/>
+</g>
+<g class="lin">
+<circle class="circulo-ok" cx="64" cy="317" r="13"/><path class="marca-ok ck" pathLength="1" d="M57 317l5 5 10-12"/>
+<rect class="fio-forte" x="94" y="308" width="138" height="9" rx="4.5"/><rect class="fio-fraco" x="94" y="326" width="106" height="6" rx="3"/>
+</g>
+<rect class="total-caixa" x="44" y="378" width="190" height="30" rx="8"/><rect class="total-barra tot" x="150" y="387" width="68" height="12" rx="6"/>
+<g class="selo-doc"><circle class="carimbo" cx="280" cy="372" r="34"/><circle class="carimbo-aro" cx="280" cy="372" r="26"/><path class="marca-ok ck2" pathLength="1" d="M267 372l9 10 18-21"/></g>
 </svg>
 </div>
-<div class="timeline">
-<div class="step"><div class="step-label">Passo 01</div><h3>Conversa inicial</h3><p>Sem custo.</p></div>
-<div class="step"><div class="step-label">Passo 02</div><h3>Proposta sob medida</h3><p>Escopo definido para o seu caso.</p></div>
-<div class="step"><div class="step-label">Passo 03</div><h3>Execução com você</h3><p>Trabalho conjunto em cada etapa.</p></div>
-<div class="step"><div class="step-label">Passo 04</div><h3>Resultado e continuidade</h3><p>Acompanhamento após a vitória.</p></div>
+<div>
+<div class="linha-tempo">
+<span class="fio" aria-hidden="true"></span>
+<div class="passo"><span class="selo">Passo 01</span><h3>Conversa inicial</h3><p>Sem custo.</p></div>
+<div class="passo"><span class="selo">Passo 02</span><h3>Proposta sob medida</h3><p>Escopo definido para o seu caso.</p></div>
+<div class="passo"><span class="selo">Passo 03</span><h3>Execução com você</h3><p>Trabalho conjunto em cada etapa.</p></div>
+<div class="passo"><span class="selo">Passo 04</span><h3>Resultado e continuidade</h3><p>Acompanhamento após a vitória.</p></div>
+</div>
+<div class="cta-passos"><a href="#contato" class="botao botao-cheio">Quero assessoria para minha empresa</a></div>
 </div>
 </div>
-<div class="timeline-cta"><a href="#contato" class="btn-gold">Quero assessoria para minha empresa</a></div>
 </div>
 </section>
 
-<section class="block" id="sobre">
-<div class="wrap">
-<div class="sec-head">
-<div class="sec-num">06 / Quem está do seu lado</div>
-<h2 class="sec-title">Quem já julgou sabe onde o processo <em>se decide.</em></h2>
+<section class="secao" id="sobre">
+<div class="int">
+<div class="cab">
+<span class="sobretitulo"><b>06</b> Quem está do seu lado</span>
+<h2>Quem já julgou sabe onde o processo <em>se decide.</em></h2>
 </div>
-<div class="authority">
+<div class="autoridade">
 <figure>
 <div class="retrato">
-<img src="assets/fundador-800.webp" srcset="assets/fundador-400.webp 400w, assets/fundador-800.webp 800w" sizes="(max-width: 760px) 88vw, (max-width: 1400px) 38vw, 540px" alt="Leandro Santos, fundador" width="800" height="1200" loading="lazy" decoding="async">
+<img src="assets/fundador-800.webp" srcset="assets/fundador-400.webp 400w, assets/fundador-800.webp 800w" sizes="(max-width: 760px) 88vw, (max-width: 1400px) 38vw, 440px" alt="Leandro Santos, fundador" width="800" height="1200" loading="lazy" decoding="async">
 </div>
 <figcaption>
-<div class="name-big">Leandro Santos da Silva</div>
-<p class="muted-small">Fundador da LS Licitações</p>
+<div class="nome-grande">Leandro Santos da Silva</div>
+<p class="pequeno">Fundador da LS Licitações</p>
 </figcaption>
 </figure>
 <div class="curriculo">
 <div>
 <p>Nove anos de atuação em contratação pública, nas funções de pregoeiro, agente de contratação, presidente de comissão de licitação e coordenador de compras, em processos de grande porte, sustentam hoje a assessoria prestada ao licitante. Esse conhecimento gera uma visão 360° do processo e mostra onde o concorrente perde pontos.</p>
-
 <h3>Atuação institucional</h3>
-<ul class="inst-list">
+<ul class="lista">
 <li><strong>Administração federal</strong>, em unidade militar de suprimento</li>
 <li><strong>Prefeitura de capital estadual</strong></li>
 <li><strong>Consórcios intermunicipais</strong>, com certames consorciados de grande porte</li>
@@ -342,22 +262,10 @@
 </div>
 <div>
 <h3>Formação e especialização</h3>
-<div class="tag-list">
-<span>Graduação em Gestão Pública e Processos Gerenciais</span>
-<span>Mestrando em Gestão Pública e Liderança, com especialização em Ciências Políticas</span>
-<span>Pós-graduação em Direito Público Licitatório (Faculdade Focus)</span>
-<span>Pós-graduação em Contabilidade, Auditoria e Gestão Tributária (Faculdade Estratego)</span>
-<span>Pós-graduação em Compliance (em andamento)</span>
-<span>Formação de Pregoeiros e Operadores de Pregão (ENAP)</span>
-<span>Estágio em Aquisições, Licitações e Contratos (instituição federal de ensino)</span>
-<span>Lei nº 14.133/2021 <i class="separator" aria-hidden="true"></i> aplicação prática</span>
-<span>Gestão e Fiscalização de Contratos Administrativos</span>
-<span>Elaboração de ETP e Termos de Referência</span>
-<span>Mapa de Riscos sob a Nova Lei</span>
-</div>
+<div class="tags"><span>Graduação em Gestão Pública e Processos Gerenciais</span><span>Mestrando em Gestão Pública e Liderança, com especialização em Ciências Políticas</span><span>Pós-graduação em Direito Público Licitatório (Faculdade Focus)</span><span>Pós-graduação em Contabilidade, Auditoria e Gestão Tributária (Faculdade Estratego)</span><span>Pós-graduação em Compliance (em andamento)</span><span>Formação de Pregoeiros e Operadores de Pregão (ENAP)</span><span>Estágio em Aquisições, Licitações e Contratos (instituição federal de ensino)</span><span>Lei nº 14.133/2021: aplicação prática</span><span>Gestão e Fiscalização de Contratos Administrativos</span><span>Elaboração de ETP e Termos de Referência</span><span>Mapa de Riscos sob a Nova Lei</span></div>
 <h3>Palestras</h3>
-<ul class="inst-list">
-<li><strong>1º Congresso de Inovação e Transparência</strong> (AMV Licitações, Rio de Janeiro, 2025) <i class="separator" aria-hidden="true"></i> coordenador técnico e palestrante: ETP e Termo de Referência</li>
+<ul class="lista">
+<li><strong>1º Congresso de Inovação e Transparência</strong> (AMV Licitações, Rio de Janeiro, 2025), coordenador técnico e palestrante: ETP e Termo de Referência</li>
 </ul>
 </div>
 </div>
@@ -365,60 +273,60 @@
 </div>
 </section>
 
-<section class="block" id="clientes">
-<div class="wrap">
-<div class="sec-head">
-<div class="sec-num">07 / Empresas atendidas</div>
-<h2 class="sec-title">14 empresas já disputaram <em>com a LS.</em></h2>
-<p class="sec-sub">Distribuidoras, supermercados, empresas de tecnologia, de gestão documental, de equipamentos e escritórios de advocacia, em certames de diferentes estados.</p>
+<section class="secao faixa" id="clientes">
+<div class="int clientes-grade">
+<div class="cab">
+<span class="sobretitulo"><b>07</b> Empresas atendidas</span>
+<h2><span data-conta>14</span> empresas já disputaram <em>com a LS.</em></h2>
+<p class="intro-secao">Distribuidoras, supermercados, empresas de tecnologia, de gestão documental, de equipamentos e escritórios de advocacia, em certames de diferentes estados.</p>
 </div>
+<div class="pontos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
 </div>
 </section>
 
-<section class="block" id="integridade">
-<div class="wrap">
-<div class="integrity">
-<span class="kicker">Compromisso de integridade</span>
+<section class="secao" id="integridade">
+<div class="int">
+<div class="integridade">
 <h2>Compromisso de integridade</h2>
 <p>A LS Licitações não assessora licitantes em certames conduzidos por órgãos onde o fundador exerce função pública. A segregação entre a atuação pública e a atuação privada é absoluta e documentada, observadas as regras de impedimento e conflito de interesses do art. 9º da Lei nº 14.133/2021.</p>
 </div>
 </div>
 </section>
 
-<section class="block" id="contato">
-<div class="wrap contact-grid">
+<section class="secao faixa" id="contato">
+<div class="int contato-grade">
 <div>
-<div class="sec-num">08 / Contato</div>
-<h2 class="sec-title">Fale <em>com a LS.</em></h2>
-<p class="sec-sub">Este formulário é exclusivo para empresas e licitantes. Ao enviar, a mensagem abre no seu programa de e-mail já redigida.</p>
+<span class="sobretitulo"><b>08</b> Contato</span>
+<h2>Fale <em>com a LS.</em></h2>
+<p class="intro-secao" id="contato-intro">Este formulário é exclusivo para empresas e licitantes. Ao enviar, a mensagem abre no seu programa de e-mail já redigida.</p>
 <form id="leadForm" novalidate>
-<div class="form-two">
-<div class="form-row"><label class="field-lbl" for="fNome">Nome</label><input class="form-input" id="fNome" aria-describedby="eNome" name="nome" type="text" autocomplete="name" placeholder="Seu nome completo" maxlength="120" required><span class="err" id="eNome"></span></div>
-<div class="form-row"><label class="field-lbl" for="fEmpresa">Empresa</label><input class="form-input" id="fEmpresa" aria-describedby="eEmpresa" name="empresa" type="text" autocomplete="organization" placeholder="Razão social ou nome fantasia" maxlength="160" required><span class="err" id="eEmpresa"></span></div>
+<div class="form-duas">
+<div class="campo"><label class="rotulo" for="fNome">Nome</label><input class="entrada" id="fNome" aria-describedby="eNome" name="nome" type="text" autocomplete="name" placeholder="Seu nome completo" maxlength="120" required><span class="erro" id="eNome"></span></div>
+<div class="campo"><label class="rotulo" for="fEmpresa">Empresa</label><input class="entrada" id="fEmpresa" aria-describedby="eEmpresa" name="empresa" type="text" autocomplete="organization" placeholder="Razão social ou nome fantasia" maxlength="160" required><span class="erro" id="eEmpresa"></span></div>
 </div>
-<div class="form-two">
-<div class="form-row"><label class="field-lbl" for="fEmail">E-mail</label><input class="form-input" id="fEmail" aria-describedby="eEmail" name="email" type="email" autocomplete="email" placeholder="nome@suaempresa.com.br" maxlength="160" required><span class="err" id="eEmail"></span></div>
-<div class="form-row"><label class="field-lbl" for="fTel">Telefone</label><input class="form-input" id="fTel" aria-describedby="eTel" name="telefone" type="tel" autocomplete="tel" placeholder="(67) 99999-9999" maxlength="30" required><span class="err" id="eTel"></span></div>
+<div class="form-duas">
+<div class="campo"><label class="rotulo" for="fEmail">E-mail</label><input class="entrada" id="fEmail" aria-describedby="eEmail" name="email" type="email" autocomplete="email" placeholder="nome@suaempresa.com.br" maxlength="160" required><span class="erro" id="eEmail"></span></div>
+<div class="campo"><label class="rotulo" for="fTel">Telefone</label><input class="entrada" id="fTel" aria-describedby="eTel" name="telefone" type="tel" autocomplete="tel" placeholder="(67) 99999-9999" maxlength="30" required><span class="erro" id="eTel"></span></div>
 </div>
-<div class="form-row"><label class="field-lbl" for="fCidade">Cidade/UF</label><input class="form-input" id="fCidade" aria-describedby="eCidade" name="cidade" type="text" placeholder="Ex.: sua cidade/UF" maxlength="80" required><span class="err" id="eCidade"></span></div>
-<div class="form-row"><label class="field-lbl" for="fMsg">Mensagem</label><textarea class="form-input" id="fMsg" aria-describedby="dica eMsg" name="mensagem" rows="4" maxlength="600" placeholder="Conte brevemente qual é a sua demanda em licitações" required></textarea><span class="field-hint" id="dica">Mínimo de 10 caracteres.</span><span class="err" id="eMsg"></span></div>
-<button type="submit" class="btn-gold w100">Quero assessoria para minha empresa</button>
-<div class="form-ok" id="formOk" role="status" aria-live="polite"></div>
+<div class="campo"><label class="rotulo" for="fCidade">Cidade/UF</label><input class="entrada" id="fCidade" aria-describedby="eCidade" name="cidade" type="text" placeholder="Ex.: sua cidade/UF" maxlength="80" required><span class="erro" id="eCidade"></span></div>
+<div class="campo"><label class="rotulo" for="fMsg">Mensagem</label><textarea class="entrada" id="fMsg" aria-describedby="dica eMsg" name="mensagem" rows="4" maxlength="600" placeholder="Conte brevemente qual é a sua demanda em licitações" required></textarea><span class="dica" id="dica">Mínimo de 10 caracteres.</span><span class="erro" id="eMsg"></span></div>
+<button type="submit" class="botao botao-cheio botao-total">Quero assessoria para minha empresa</button>
+<div class="ok" id="formOk" role="status" aria-live="polite"></div>
 </form>
 </div>
-<aside class="contact-side">
-<div class="row-line"><span class="muted-small">Responsável</span><strong>Leandro Santos da Silva</strong></div>
-<div class="row-line"><span class="muted-small">E-mail</span><strong><a href="mailto:lslicitacoes22@gmail.com">lslicitacoes22@gmail.com</a></strong></div>
+<aside class="lateral">
+<div class="linha-dado"><span class="pequeno">Responsável</span><strong>Leandro Santos da Silva</strong></div>
+<div class="linha-dado"><span class="pequeno">E-mail</span><strong><a href="mailto:lslicitacoes22@gmail.com">lslicitacoes22@gmail.com</a></strong></div>
 <p>Atendimento exclusivo para empresas e licitantes. Primeira conversa sem custo.</p>
 </aside>
 </div>
 </section>
 
-<section class="block" id="faq">
-<div class="wrap">
-<div class="sec-head">
-<div class="sec-num">Perguntas frequentes</div>
-<h2 class="sec-title">Antes de falar <em>conosco.</em></h2>
+<section class="secao" id="faq">
+<div class="int">
+<div class="cab">
+<span class="sobretitulo">Perguntas frequentes</span>
+<h2>Antes de falar <em>conosco.</em></h2>
 </div>
 <div class="faq">
 <details><summary>A LS atende empresa que nunca licitou?</summary><p>Sim. A primeira etapa é uma conversa inicial sem custo, na qual avaliamos a documentação, o porte e as oportunidades adequadas para a empresa começar.</p></details>
@@ -431,19 +339,17 @@
 </section>
 </main>
 
-<div class="wrap disclaimer">Este site tem caráter informativo e não constitui promessa de resultado em certame. Os serviços não abrangem consultoria jurídica, atividade privativa da advocacia (Lei nº 8.906/1994, art. 1º, II).</div>
+<div class="int aviso">Este site tem caráter informativo e não constitui promessa de resultado em certame. Os serviços não abrangem consultoria jurídica, atividade privativa da advocacia (Lei nº 8.906/1994, art. 1º, II).</div>
 
-<footer class="site-foot">
-<div class="wrap">
-<div class="foot-grid">
-<div><h4>LS Licitações <i class="separator" aria-hidden="true"></i> Leandro Santos da Silva</h4><p class="muted-small"><a href="mailto:lslicitacoes22@gmail.com">lslicitacoes22@gmail.com</a></p></div>
+<footer class="rodape">
+<div class="int">
+<div class="rodape-grade">
+<div><h4>LS Licitações</h4><p>Leandro Santos da Silva</p><p><a href="mailto:lslicitacoes22@gmail.com">lslicitacoes22@gmail.com</a></p></div>
 <div><h4>Serviços</h4><ul><li><a href="#servicos">Assessoria ao licitante</a></li><li><a href="#servicos">Consultoria e estruturação</a></li><li><a href="#diferenciais">Diferenciais</a></li><li><a href="#como-trabalhamos">Como trabalhamos</a></li><li><a href="#contato">Contato</a></li></ul></div>
 <div><h4>Institucional</h4><ul><li><a href="#sobre">Sobre</a></li><li><a href="#clientes">Empresas atendidas</a></li><li><a href="#integridade">Integridade</a></li><li><a href="#faq">Perguntas frequentes</a></li></ul></div>
 </div>
-<div class="foot-bottom"><span>© <span id="ano">2026</span> LS Licitações <i class="separator" aria-hidden="true"></i> Todos os direitos reservados.</span></div>
+<div class="rodape-base">© <span id="ano">2026</span> LS Licitações. Todos os direitos reservados.</div>
 </div>
 </footer>
-
-
 </body>
 </html>
