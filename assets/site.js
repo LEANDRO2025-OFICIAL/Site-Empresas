@@ -1,41 +1,52 @@
 document.addEventListener('DOMContentLoaded', function () {
+  var doc = document.documentElement;
   var EMAIL = document.body.getAttribute('data-email') || '';
   var y = document.getElementById('ano'); if (y) y.textContent = new Date().getFullYear();
-  var themeBtn = document.getElementById('themeBtn'), themeIcon = document.getElementById('themeIcon');
-  var SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>';
-  var MOON = '<path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>';
-  function applyTheme(t) {
-    document.documentElement.setAttribute('data-theme', t);
-    var light = t === 'light';
-    themeIcon.innerHTML = light ? MOON : SUN;
-    themeBtn.setAttribute('aria-pressed', String(light));
-    themeBtn.setAttribute('aria-label', light ? 'Ativar modo escuro' : 'Ativar modo claro');
+
+  var temaBotao = document.querySelector('.tema-botao');
+  function temaAtual() {
+    var t = doc.getAttribute('data-tema');
+    if (t) return t;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
   }
-  applyTheme(document.documentElement.getAttribute('data-theme') || 'dark');
-  themeBtn.addEventListener('click', function () {
-    var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    applyTheme(next);
-    try { localStorage.setItem('ls-theme', next); } catch (e) {}
-  });
-  var menuBtn = document.getElementById('menuBtn'), mobileMenu = document.getElementById('mobileMenu');
+  function rotular() {
+    if (!temaBotao) return;
+    var atual = temaAtual();
+    var proximo = atual === 'escuro' ? 'claro' : 'escuro';
+    temaBotao.textContent = temaBotao.getAttribute('data-rotulo-' + proximo);
+    temaBotao.setAttribute('aria-pressed', atual === 'escuro' ? 'true' : 'false');
+  }
+  if (temaBotao) {
+    temaBotao.addEventListener('click', function () {
+      var novo = temaAtual() === 'escuro' ? 'claro' : 'escuro';
+      doc.setAttribute('data-tema', novo);
+      try { localStorage.setItem('ls-tema', novo); } catch (e) {}
+      rotular();
+    });
+    rotular();
+  }
+
+  var topo = document.getElementById('topo');
+  function aoRolar() { if (topo) topo.classList.toggle('rolou', window.scrollY > 8); }
+  window.addEventListener('scroll', aoRolar, { passive: true });
+  aoRolar();
+
+  var menuBtn = document.querySelector('.menu-botao'), menu = document.getElementById('menu');
   function setMenu(open) {
-    mobileMenu.classList.toggle('open', open);
+    menu.classList.toggle('aberto', open);
     menuBtn.setAttribute('aria-expanded', String(open));
   }
-  menuBtn.addEventListener('click', function () { setMenu(!mobileMenu.classList.contains('open')); });
+  menuBtn.addEventListener('click', function (e) { e.stopPropagation(); setMenu(!menu.classList.contains('aberto')); });
+  menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') setMenu(false); });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
-      setMenu(false);
-      menuBtn.focus();
-    }
+    if (e.key === 'Escape' && menu.classList.contains('aberto')) { setMenu(false); menuBtn.focus(); }
   });
-  document.addEventListener('click', function (e) {
-    if (!menuBtn.contains(e.target)) setMenu(false);
-  });
+  document.addEventListener('click', function (e) { if (!menu.contains(e.target) && !menuBtn.contains(e.target)) setMenu(false); });
   document.addEventListener('focusin', function (e) {
-    if (e.target !== menuBtn && !mobileMenu.contains(e.target)) setMenu(false);
+    if (e.target !== menuBtn && !menu.contains(e.target)) setMenu(false);
   });
-  window.matchMedia('(min-width: 1251px)').addEventListener('change', function () { setMenu(false); });
+  window.matchMedia('(min-width: 901px)').addEventListener('change', function () { setMenu(false); });
+
   var form = document.getElementById('leadForm');
   var rules = {
     fNome: { err: 'eNome', test: function (v) { return v.trim().length >= 3 ? '' : 'Informe seu nome completo.'; } },

@@ -1,7 +1,3 @@
 (function () {
-  try {
-    if (localStorage.getItem('ls-theme') === 'light') {
-      document.documentElement.setAttribute('data-theme', 'light');
-    }
-  } catch (e) {}
+  try { var t = localStorage.getItem('ls-tema'); if (t === 'claro' || t === 'escuro') document.documentElement.setAttribute('data-tema', t); } catch (e) {}
 })();
