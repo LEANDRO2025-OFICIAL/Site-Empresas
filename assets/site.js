@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', function () {
-  var WA = document.body.getAttribute('data-wa') || '';
+  var EMAIL = document.body.getAttribute('data-email') || '';
   var y = document.getElementById('ano'); if (y) y.textContent = new Date().getFullYear();
   var themeBtn = document.getElementById('themeBtn'), themeIcon = document.getElementById('themeIcon');
   var SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>';
@@ -61,11 +61,11 @@ document.addEventListener('DOMContentLoaded', function () {
     var g = function (id) { return document.getElementById(id).value.trim().slice(0, 600); };
     var t = 'Olá, Leandro. Tenho uma empresa e quero assessoria em licitações.\n\nNome: ' + g('fNome') + '\nEmpresa: ' + g('fEmpresa') +
       '\nE-mail: ' + g('fEmail') + '\nTelefone: ' + g('fTel') + '\nCidade/UF: ' + g('fCidade') + '\nMensagem: ' + g('fMsg');
-    var url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t);
-    var w = null; try { w = window.open(url, '_blank', 'noopener'); } catch (x) { w = null; }
+    var url = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Assessoria em licitações: ' + g('fEmpresa')) + '&body=' + encodeURIComponent(t);
     okBox.textContent = '';
-    if (w) { okBox.textContent = 'Mensagem aberta no WhatsApp. É só enviar.'; }
-    else { var a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Toque aqui para abrir a mensagem no WhatsApp'; okBox.appendChild(a); }
+    var a = document.createElement('a'); a.href = url; a.textContent = 'Se o e-mail não abriu, toque aqui para abrir a mensagem';
+    okBox.appendChild(a);
+    window.location.href = url;
     okBox.classList.add('show');
   });
   document.querySelectorAll('[data-service]').forEach(function (btn) {
