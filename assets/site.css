@@ -339,7 +339,7 @@ textarea.entrada { resize: vertical; min-height: 120px; }
 .rodape { background: var(--papel); border-top: 1px solid var(--linha); padding: 44px 0 36px; font-size: 15px; color: var(--suave); }
 .rodape-grade { display: grid; gap: 28px; }
 @media (min-width: 760px) { .rodape-grade { grid-template-columns: 1.3fr 1fr 1fr; gap: 48px; } }
-.rodape h4 { font-family: var(--serifa); font-weight: 600; font-size: 18px; color: var(--tinta); margin-bottom: 10px; }
+.rodape h2 { letter-spacing: normal; line-height: inherit; font-family: var(--serifa); font-weight: 600; font-size: 18px; color: var(--tinta); margin-bottom: 10px; }
 .rodape ul { list-style: none; display: grid; gap: 6px; }
 .rodape a { color: var(--suave); }
 .rodape a:hover { color: var(--verde); }
