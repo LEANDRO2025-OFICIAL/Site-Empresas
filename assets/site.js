@@ -65,7 +65,12 @@ document.addEventListener('DOMContentLoaded', function () {
     input.setAttribute('aria-invalid', msg ? 'true' : 'false');
     return !msg;
   }
-  Object.keys(rules).forEach(function (id) { document.getElementById(id).addEventListener('blur', function () { validateField(id); }); });
+  Object.keys(rules).forEach(function (id) { 
+    var input = document.getElementById(id);
+    input.addEventListener('blur', function () { validateField(id); });
+    // Depois do primeiro erro, a mensagem some assim que o campo fica certo.
+    input.addEventListener('input', function () { if (input.getAttribute('aria-invalid') === 'true') validateField(id); });
+  });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var ok = true, firstBad = null;
