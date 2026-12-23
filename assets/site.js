@@ -14,7 +14,6 @@ document.addEventListener('DOMContentLoaded', function () {
     var atual = temaAtual();
     var proximo = atual === 'escuro' ? 'claro' : 'escuro';
     temaBotao.textContent = temaBotao.getAttribute('data-rotulo-' + proximo);
-    temaBotao.setAttribute('aria-pressed', atual === 'escuro' ? 'true' : 'false');
   }
   if (temaBotao) {
     temaBotao.addEventListener('click', function () {
