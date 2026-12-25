@@ -178,7 +178,7 @@ h1 { font-size: clamp(36px, 4.7vw, 56px); margin-bottom: 22px; letter-spacing: -
 
 /* Números: o valor arrematado manda, os outros acompanham */
 .numeros { padding: 24px 0 8px; }
-.numeros-grade { display: grid; grid-template-columns: repeat(3, auto); gap: 32px clamp(20px, 4vw, 64px); justify-content: space-between; align-items: end; }
+.numeros-grade { display: grid; grid-template-columns: repeat(3, auto); gap: 32px clamp(20px, 4vw, 64px); justify-content: space-between; align-items: baseline; }
 .numero-maior { grid-column: 1 / -1; }
 @media (min-width: 1000px) { .numeros-grade { grid-template-columns: 1fr repeat(3, auto); } .numero-maior { grid-column: auto; } }
 .numero strong { display: block; font-family: var(--serifa); font-weight: 600; font-size: clamp(34px, 3.8vw, 56px); line-height: 1; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
