@@ -109,10 +109,25 @@
       var sec = $('#onde-perde .perdas'); if (!sec) return;
       var it = $$('.perda', sec);
       cena(sec, function () {
-        it.forEach(function (el, i) { gsap.set(el, { opacity: 0, y: 70, rotation: (i - 2.5) * 6, transformOrigin: '50% 130%' }); });
+        it.forEach(function (el, i) { gsap.set(el, { opacity: 0, y: 70, rotation: (i - 2.5) * 1.6, transformOrigin: '0% 130%' }); });
       }, function () {
         gsap.to(it, { opacity: 1, y: 0, rotation: 0, duration: 1, ease: 'back.out(1.3)', stagger: .1, clearProps: 'all' });
       });
+    })();
+
+    /* 3b. Edital marcado: a cláusula acende conforme o ponto que está sendo lido */
+    (function () {
+      var it = $$('.perda'), cl = $$('.clausula'); if (!it.length || cl.length !== it.length) return;
+      function calcular() {
+        var meio = window.innerHeight * .45, melhor = 0, dist = 1e9;
+        it.forEach(function (el, i) {
+          var r = el.getBoundingClientRect(), dd = Math.abs((r.top + r.bottom) / 2 - meio);
+          if (dd < dist) { dist = dd; melhor = i; }
+        });
+        it.forEach(function (el, i) { el.classList.toggle('ativo', i === melhor); cl[i].classList.toggle('marcada', i === melhor); });
+      }
+      ST.create({ trigger: '.leitura-edital', start: 'top bottom', end: 'bottom top', onUpdate: calcular, onRefresh: calcular });
+      calcular();
     })();
 
     /* 4. Serviços: painéis entram dos lados e a tabela se escreve linha a linha */
@@ -145,7 +160,7 @@
     /* 6. Atuação: faixas entram alternando os lados */
     (function () {
       var g = $('.faixas-atuacao'); if (!g) return;
-      var it = $$('.faixa-item', g);
+      var it = $$('li', g);
       cena(g, function () { it.forEach(function (el, i) { gsap.set(el, { opacity: 0, x: i % 2 ? 90 : -90 }); }); }, function () {
         gsap.to(it, { opacity: 1, x: 0, duration: 1, ease: 'expo.out', stagger: .12, clearProps: 'all' });
       });
