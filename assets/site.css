@@ -370,3 +370,16 @@ html.mov .dif { transition: background-color .35s; }
 /* Variáveis que a GSAP anima (padrão 1 = estado final) */
 .itens li::before { transform: scaleX(var(--r, 1)); }
 .contato-grade .intro-secao { margin-bottom: 28px; }
+
+/* No celular o edital vira uma tira de papel presa no alto: a cláusula lida abre, acende e mostra o nome */
+@media (max-width: 939px) and (prefers-reduced-motion: no-preference) {
+  html.mov #onde-perde { overflow-x: visible; }
+  html.mov .edital { display: flex; gap: 5px; position: sticky; top: 74px; z-index: 5; padding: 9px; background: #fffefb; color: #17202e; border-radius: 10px; box-shadow: 0 16px 34px -10px rgb(4 12 28 / .55); }
+  html.mov .edital-topo { display: none; }
+  html.mov .clausula { position: relative; flex: 1 1 0; min-width: 0; height: 50px; display: flex; flex-direction: column; justify-content: center; gap: 5px; padding: 0 7px; border-radius: 6px; overflow: hidden; background: #f1ede2; transition: flex-grow .5s cubic-bezier(.2, .8, .2, 1), background-color .35s; }
+  html.mov .clausula b { display: none; white-space: nowrap; font-weight: 600; font-size: 16px; }
+  html.mov .clausula i { height: 4px; border-radius: 3px; background: #cbc4b4; } html.mov .clausula i:last-child { width: 62%; }
+  html.mov .clausula.marcada { flex-grow: 7; background: #ffe08a; padding-inline: 12px; }
+  html.mov .clausula.marcada b { display: block; } html.mov .clausula.marcada i { display: none; } html.mov .clausula.marcada i:last-child { display: block; background: #b99a45; width: 100%; }
+  html.mov .perda { transition: opacity .35s; } html.mov .perda.ativo h3 { color: var(--verde); }
+}
