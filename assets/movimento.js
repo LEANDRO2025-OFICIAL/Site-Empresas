@@ -109,7 +109,7 @@
       var sec = $('#onde-perde .perdas'); if (!sec) return;
       var it = $$('.perda', sec);
       cena(sec, function () {
-        it.forEach(function (el, i) { gsap.set(el, { opacity: 0, y: 70, rotation: (i - 2.5) * 1.6, transformOrigin: '0% 130%' }); });
+        it.forEach(function (el, i) { gsap.set(el, { opacity: 0, y: 70, rotation: (i - 2.5) * 6, transformOrigin: '50% 130%' }); });
       }, function () {
         gsap.to(it, { opacity: 1, y: 0, rotation: 0, duration: 1, ease: 'back.out(1.3)', stagger: .1, clearProps: 'all' });
       });
