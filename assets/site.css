@@ -352,6 +352,4 @@ html.mov .secao { overflow-x: clip; }
   .botao:hover { transform: none; }
 }
 
-/* Variáveis que a GSAP anima (padrão 1 = estado final) */
-.itens li::before { transform: scaleX(var(--r, 1)); }
 .contato-grade .intro-secao { margin-bottom: 28px; }

@@ -67,18 +67,6 @@
       calcular();
     })();
 
-    /* 4. Serviços: painéis entram dos lados e a tabela se escreve linha a linha */
-    $$('#servicos .painel').forEach(function (p, i) {
-      var lis = $$('.itens li', p), topo = $$('h3, .chamada, .botao', p);
-      cena(p, function () {
-        gsap.set(p, { opacity: 0, x: i ? 50 : -50 });
-        gsap.set(lis, { '--r': 0, opacity: 0, x: -16 });
-      }, function () {
-        gsap.to(p, { opacity: 1, x: 0, duration: .9, ease: ease, clearProps: 'all' });
-        gsap.to(lis, { '--r': 1, opacity: 1, x: 0, duration: .6, ease: ease, stagger: .07, delay: .35, clearProps: 'all' });
-      }, 'top 85%');
-    });
-
     /* 7. Como trabalhamos: linha do tempo que se preenche e proposta que se completa a cada passo */
     (function () {
       var lt = $('.linha-tempo'); if (!lt) return;
