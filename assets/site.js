@@ -50,6 +50,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   var form = document.getElementById('leadForm');
+  if (!form) return;
   var rules = {
     fNome: { err: 'eNome', test: function (v) { return v.trim().length >= 3 ? '' : 'Informe seu nome completo.'; } },
     fEmpresa: { err: 'eEmpresa', test: function (v) { return v.trim().length >= 2 ? '' : 'Informe o nome da empresa.'; } },
