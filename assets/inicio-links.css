@@ -7,3 +7,4 @@ main{width:min(440px,100%);margin:auto}img{width:104px;height:104px;border-radiu
 a{display:block;background:#fff;color:#06302a;text-decoration:none;border-radius:16px;padding:17px 18px;margin-bottom:12px;transition:translate .15s}a:hover,a:focus-visible{translate:0 -3px}b{display:block;font-weight:600;font-size:16px}span{font-size:13px;color:#456}
 @media(prefers-reduced-motion:reduce){a{transition:none}}
 .card{display:block;border:1px dashed #ffffff66;border-radius:16px;padding:17px 18px}.card span{color:#fff;opacity:.75}
+.pular{position:absolute;left:-9999px;top:8px;z-index:50;background:#fff;color:#10201c;padding:10px 14px;border-radius:8px}.pular:focus{left:8px}
